@@ -5,15 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RockPaperScissors</title>
     <link rel="stylesheet" href="styles/style.css">
-    <script src="scripts/script.js"></script>
+    <script src="scripts/script.js" defer></script>
 </head>
 <body>
     <div class="PageContent">
-        <div class="Border">
-            <h1>ROCK PAPER SCISSORS</h1>
-            <p>Play Game in Console</p>
+        <div class="HorizontalContainer">
+            <div id="GameMessagesContainer">
+                <h2>Game Messages</h2>
+                <p id="Message"></p>
+            </div>
+            <div id="GameResults">
+                <h2>Game Record:</h2>
+                <ul id="ResultList">               
+                    <li><span id="wins">Wins:</span></li>
+                    <li><span id="draws">Draws:</span></li>
+                    <li><span id="losses">Losses:</span></li>
+                </ul>
+            </div>
         </div>
 
+        <div class="Border">
+            <h1>ROCK PAPER SCISSORS</h1>
+            <p>To play game, click a button to make your choice.</p>
+        </div>
+        <div class="HorizontalContainer">
+            <button id="btnRock" class="RedShadow GameButton">Rock</button>
+            <button id="btnPaper" class="YellowGreenShadow GameButton">Paper</button>
+            <button id="btnScissors" class="BlueShadow GameButton">Scissors</button>
+        </div>
     </div>
+
 </body>
 </html>

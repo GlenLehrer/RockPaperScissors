@@ -27,3 +27,80 @@ p.PageContent{
     margin: 0px;
     padding: 0px;
 }
+.HorizontalContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-family: 'Times New Roman', Times, serif;
+}
+.GameButton{
+    Padding: 15px;
+    font-size: 21px;
+    font-weight: bolder;
+    font-family: 'Times New Roman', Times, serif;
+    border: solid 5px black;
+    text-align: center;
+    margin:45px;
+    visibility:hidden;
+}
+.GameButton:hover{
+    background-color: Black;
+    color: white;
+}
+.RedShadow.GameButton{
+    box-shadow: inset 20px 20px 20px -5px lightgray,
+                inset -20px -20px 20px -5px lightgray,
+                0px 0px 20px 10px red;
+}
+.YellowGreenShadow.GameButton{
+    box-shadow: inset 20px 20px 20px -5px lightgray,
+                inset -20px -20px 20px -5px lightgray,
+                0px 0px 20px 10px yellowgreen;
+}
+.BlueShadow.GameButton{
+    box-shadow: inset 20px 20px 20px -5px lightgray,
+                inset -20px -20px 20px -5px lightgray,
+                0px 0px 20px 10px blue;
+}
+#GameResults{
+    margin: 30px;
+    padding: 5px;
+    margin-left: 50px;
+    margin-right: 0px;
+
+}
+
+#GameResults h2{
+    margin: 0px;
+    padding: 0px;
+    margin-bottom: 5px;
+
+}
+
+#ResultList{
+    list-style-type: none; 
+    margin: 0px;
+    padding: 0px;
+}
+
+#ResultList li{
+    padding: 5px;
+    margin: 0px;
+
+}
+
+#GameMessagesContainer
+{
+    margin: 10px;
+    margin-left: 0px;
+    margin-right: 50px;
+    padding: 5px;
+    justify-items: flex-start;
+    min-width: 350px;
+}
+
+#GameMessageContainer p
+{
+    color: red;
+}

@@ -1,7 +1,9 @@
-console.log("Hello World");
-console.log("-----------------------");
-let humanScore = 0;
-let computerScore = 0;
+"use strict";
+
+let humanWins = 0;
+let humanDraws = 0;
+let humanLosses = 0;
+
 function getComputerChoice(){
     let choice = Math.floor(Math.random() * 3) + 1;
     switch(choice)
@@ -15,6 +17,7 @@ function getComputerChoice(){
             return "scissors";
     }
 }
+/*
 function getHumanChoice(){
     let userChoice = prompt("Choose Rock, Paper, or Scissors, or enter nothing to exit");
     switch(userChoice.toLowerCase())
@@ -40,79 +43,84 @@ function getHumanChoice(){
             }
     }
 }
+*/
 function playRound(humanChoice, computerChoice){
-    if(humanChoice == false)
-    {
-        console.log("No options picked by User.  No Game to Play!");
-        return false;
-    }
-    humanChoice = humanChoice.toLowerCase();
-    humanChoice = humanChoice.slice(0,1).toUpperCase() + humanChoice.slice(1);
-
-    computerChoice = computerChoice.toLowerCase();
-    computerChoice = computerChoice.slice(0,1).toUpperCase() + computerChoice.slice(1);
 
     if(humanChoice === computerChoice)
     {
-        alert(`TIE! ${computerChoice} is the same as ${humanChoice}!`);
-        console.log(`TIE! ${computerChoice} is the same as ${humanChoice}!`);
-        humanScore++;
-        computerScore++;
+        document.getElementById("Message").textContent = `TIE! ${computerChoice} is the same as ${humanChoice}!`
+        humanDraws++;
+        document.getElementById("draws").textContent = `Draws: ${humanDraws}`;
+
     }
-    else if(humanChoice === "Rock")
+    else if(humanChoice === "rock")
     {
-        if(computerChoice === "Scissors")
+        if(computerChoice === "scissors")
         {
             humanWon(humanChoice, computerChoice);
         }        
-        if(computerChoice === "Paper")
+        if(computerChoice === "paper")
         {
             humanLost(humanChoice, computerChoice);
         }
     }
-    else if(humanChoice === "Paper")
+    else if(humanChoice === "paper")
     {
-        if(computerChoice === "Rock")
+        if(computerChoice === "rock")
         {
             humanWon(humanChoice, computerChoice)
         }
-        if(computerChoice === "Scissors")
+        if(computerChoice === "scissors")
         {
             humanLost(humanChoice, computerChoice)
         }
     }
-    else if(humanChoice === "Scissors")
+    else if(humanChoice === "scissors")
     {
-        if(computerChoice === "Paper")
+        if(computerChoice === "paper")
         {
             humanWon(humanChoice, computerChoice)
         }
-        if(computerChoice === "Rock")
+        if(computerChoice === "rock")
         {
             humanLost(humanChoice, computerChoice)
         }
     }
 }
 function humanWon(humanChoice, computerChoice){
-    alert(`You WON! Your ${humanChoice} beats the Computer's ${computerChoice}!`);
-    console.log(`You WON! Your ${humanChoice} beats the Computer's ${computerChoice}!`);
-    humanScore++;
+
+    document.getElementById("Message").textContent = `You WON! Your ${humanChoice} beats the Computer's ${computerChoice}!`
+    humanWins++;
+    document.getElementById("wins").textContent = `Wins: ${humanWins}`;
 }
 function humanLost(humanChoice, computerChoice){
-    alert(`Loss! Computer's ${computerChoice} beats your ${humanChoice}!`);
-    console.log(`Loss! Computer's ${computerChoice} beats your ${humanChoice}!`);
-    computerScore++;
+
+    document.getElementById("Message").textContent = `Loss! Computer's ${computerChoice} beats your ${humanChoice}!`
+    humanLosses++;
+    document.getElementById("losses").textContent = `Losses: ${humanLosses}`;
 }
 function playGame()
 {
-    for(let i = 0; i < 5; i++)
-    {
-        if(playRound(getHumanChoice(), getComputerChoice()) === false)
-        {
-            console.log("User is done playing!")
-            return;
-        }
-        console.log("5 rounds complete!")
-    }
+    //for(let i = 0; i < 5; i++)
+    //{
+    //    if(playRound(getHumanChoice(), getComputerChoice()) === false)
+    //    {
+    //        console.log("User is done playing!")
+    //        return;
+    //    }
+    //    console.log("5 rounds complete!")
+    //}
 }
-playGame();
+
+window.onload = (event) => {
+
+    document.getElementById("btnRock").addEventListener("click", () => { playRound("rock", getComputerChoice()) });
+    document.getElementById("btnPaper").addEventListener("click", () => { playRound("paper", getComputerChoice()) });
+    document.getElementById("btnScissors").addEventListener("click", () => { playRound("scissors", getComputerChoice()) });
+
+    document.getElementById("btnRock").style.visibility =  "visible";
+    document.getElementById("btnPaper").style.visibility =  "visible";
+    document.getElementById("btnScissors").style.visibility =  "visible";
+};
+
+//playGame();
